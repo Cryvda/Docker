@@ -1,0 +1,34 @@
+services:
+  zabbix-postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: zabbix
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql
+    depends_on:
+      - zabbix-postgres
+    environment:
+      DB_SERVER_HOST: zabbix-postgres
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: secret
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql
+    depends_on:
+      - zabbix-server
+      - zabbix-postgres
+    environment:
+      DB_SERVER_HOST: zabbix-postgres
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: secret
+      ZBX_SERVER_HOST: zabbix-server
+    ports:
+      - "8080:8080"
+
+  zabbix-agent:
+    image: zabbix/zabbix-agent
+    environment:
+      ZBX_SERVER_HOST: zabbix-server
