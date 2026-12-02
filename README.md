@@ -1,4 +1,4 @@
-HOMELAB
+HOMELAB (Nextcloud in Docker (Docker-Compose))
 =======
 
 Домашняя лаборатория на Docker: само-hosted сервисы, конфигурации и заметки по эксплуатации.
